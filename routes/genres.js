@@ -9,7 +9,14 @@ const genres_model = require('../models/genres');
 
 // get all genres
 router.get('/', (req, res) => {
-    res.send(genres_model.genres);
+    const genres = genres_model.getGenres(); 
+
+    // if (!genres) {
+    //     return res.status().send(
+    //         ''
+    //     );
+    // }
+    res.send(genres);
 });
 
 // get a genre by id
@@ -28,12 +35,32 @@ router.get('/:id', (req, res) => {
 
 // create a genre
 router.post('/', (req, res) => {
-    const genre = {
-        id: genres.length + 1,
-        name: req.body.name
-    };
-    genres.push(genre);
-    res.send(genre);
+    // validate the post data using joi 
+    const schema = Joi.object({
+        name: Joi.string().min(3).required()
+    });
+
+    let result = schema.validate(req.body); 
+
+    if (result.error){
+        return res.status(400).send(
+            result.error.details[0].message
+        );
+    }
+
+    // create the genre 
+    genres_model.createGenre(req.body)
+        .then(model_result => {
+            console.log(`Result ${model_result}`);
+            if (model_result.success) {
+                return res.send('Genre successfully created');
+            } else {
+                return res.status(500).send(model_result.error);
+            }
+        })
+        .catch(err => {
+            return res.status(500).send('An error occurred while creating the genre.');
+        });
 });
 
 router.delete('/:id', (req, res) => {

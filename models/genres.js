@@ -26,6 +26,28 @@ const Genre = mongoose.model('Genre', genreSchema);
 /*
 ----------------------- Methods to Handle Genres ------------------------
 */
+async function createGenre(payload) {
+    const genre = new Genre({
+        name: payload.name
+    });
+
+    try{
+        const saved_genre = await genre.save();
+        console.log(`Successfully saved a new genre: ${saved_genre}`);
+        return {
+            success: true,
+            object: saved_genre
+        }
+    }
+    catch(ex) {
+        console.log(`Failed to create genre: ${ex}`);
+        return {
+            success: false,
+            errors: ex.errors
+        };
+    }
+}
+
 
 async function getGenres() {
     const genres = await Genre.find();
@@ -70,8 +92,9 @@ async function deleteGenre(id) {
 
 
 module.exports = {
+    getGenre,
     getGenres,
-    getGenres,
+    createGenre,
     updateGenreName,
     deleteGenre
 };
