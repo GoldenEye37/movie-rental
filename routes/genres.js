@@ -4,7 +4,7 @@ const router = express.Router();
 const Joi = require('joi');
 
 // functions from modules folder 
-const genres_model = require('/models/genres');
+const genres_model = require('../models/genres');
 
 
 // get all genres
@@ -45,4 +45,4 @@ router.delete('/:id', (req, res) => {
     res.send(genre);
 });
 
-exports.router = this.router;
+module.exports = router;

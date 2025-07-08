@@ -3,6 +3,8 @@ const Joi = require('joi');
 const mongoose = require('mongoose');
 const express = require('express');
 const router = express.Router();
+const genres = require('./routes/genres');
+
 
 mongoose.connect('mongodb://localhost/playground')
     .then(() => { console.log('Connected to mongo db successfully....')})
