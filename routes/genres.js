@@ -9,14 +9,13 @@ const genres_model = require('../models/genres');
 
 // get all genres
 router.get('/', (req, res) => {
-    const genres = genres_model.getGenres(); 
-
-    // if (!genres) {
-    //     return res.status().send(
-    //         ''
-    //     );
-    // }
-    res.send(genres);
+    const genres = genres_model.getGenres()
+        .then((result => {
+            res.send(result);
+        }))
+        .catch((errors) => {
+            res.status(500).send(errors);
+        }); 
 });
 
 // get a genre by id
