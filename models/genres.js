@@ -96,5 +96,6 @@ module.exports = {
     getGenres,
     createGenre,
     updateGenreName,
-    deleteGenre
+    deleteGenre,
+    genreSchema
 };

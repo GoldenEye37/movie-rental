@@ -1,0 +1,12 @@
+// Trade off between query performance vs consistency
+
+// 3 Approaches to model relationships
+
+
+// Using References (Normalization) -> CONSISTENCY
+
+
+// Using Embedded Documents (Denormalization) -> PERFOMANCE
+
+
+// Hybrid approach 

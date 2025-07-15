@@ -1,0 +1,5 @@
+/*
+Customer 
+
+name, phone, isGold
+*/
