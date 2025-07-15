@@ -1,4 +1,5 @@
-const bcrypt = require('bycrypt')
+const bcrypt = require('bycrypt');
+const { object } = require('joi');
 const mongoose = require('mongoose'); 
 
 const userSchema = new mongoose.Schema({
@@ -48,7 +49,6 @@ userSchema.pre('save', hashPassword);
 
 const User = mongoose.model('Users', userSchema);
 
-
 async function createUser(payload) {
     const user = new User({
         username: payload.username,
@@ -72,7 +72,55 @@ async function createUser(payload) {
     }
 }
 
+async function getUserByUserName(username) {
+    const user = User.findOne({username: username}); 
+
+    if (!user) {
+        return {
+            success: false, 
+            errors: 'User not found!'
+        }
+    }
+
+    return {
+        success: true, 
+        object: user
+    }
+}
+
+async function getUserByID(id) {
+    const user = User.findOne({_id: id}); 
+
+    if (!user) {
+        return {
+            success: false, 
+            errors: 'User not found!'
+        }
+    }
+
+    return {
+        success: true, 
+        object: user
+    }
+}
+
+
+async function checkIfUserExits(payload) {
+    const user = User.findOne({
+        $or: [
+            {username: payload.username}, 
+            {email: payload.email}
+        ]
+    }); 
+
+    return user; 
+}
+
 exports = {
+    checkIfUserExists,
+    getUserByID,
+    getUserByUserName,
     createUser,
+    getUser,
     Users
 };
