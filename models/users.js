@@ -45,6 +45,11 @@ async function hashPassword(next) {
     }
 }
 
+
+async function checkPassword(password) {
+    return bcrypt.compare(candidatePassword, password);
+}
+
 userSchema.pre('save', hashPassword);
 
 const User = mongoose.model('Users', userSchema);
@@ -106,7 +111,7 @@ async function getUserByID(id) {
 
 
 async function checkIfUserExits(payload) {
-    const user = User.findOne({
+    const user = await User.findOne({
         $or: [
             {username: payload.username}, 
             {email: payload.email}
@@ -117,10 +122,11 @@ async function checkIfUserExits(payload) {
 }
 
 exports = {
+    checkPassword,
     checkIfUserExists,
     getUserByID,
     getUserByUserName,
     createUser,
     getUser,
-    Users
+    User
 };
